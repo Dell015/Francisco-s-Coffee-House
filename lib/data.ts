@@ -21,8 +21,16 @@ export type Item = { name: string; category: Category; photos: string[]; price: 
 const item = (category: Category, name: string, photos: string | string[] = [], about?: string, price: number | null = null): Item =>
   ({ category, name, photos: [photos].flat(), about, price });
 
-// Change this when a new special is posted. The photo goes in assets/photos/promotions.
-export const special = { name: "Tiramisu Cake", price: 250, photo: "tiramisu-poster" };
+// Change these when new posters are posted. Photos go in assets/photos/promotions.
+// The first poster is today's special. Add a poster here and it joins the swipe.
+export const posters: { label: string; name: string; price: number | null; photo: string }[] = [
+  { label: "Today’s special", name: "Tiramisu Cake", price: 250, photo: "tiramisu-poster" },
+  { label: "Also from the counter", name: "Matcha Croissant", price: null, photo: "matcha-croissant-poster" },
+  // Sample posters made for this prototype from the café's own photos. Remove once real ones exist.
+  { label: "Sample poster", name: "Knafeh Pistachio Croissant", price: null, photo: "sample-knafeh-poster" },
+  { label: "Sample poster", name: "Iced Matcha", price: null, photo: "sample-matcha-poster" },
+  { label: "Sample poster", name: "Iced Coffee", price: null, photo: "sample-coffee-poster" },
+];
 
 export const menu: Item[] = [
   item("Bakery", "Tiramisu Cake", "tiramisu-poster", undefined, 250),
@@ -30,6 +38,7 @@ export const menu: Item[] = [
   item("Bakery", "Knafeh Biscoff Croissant", "knafeh-biscoff"),
   item("Bakery", "Cookies & Cream Croissant", "cookies-and-cream"),
   item("Bakery", "Purple croissant", "purple-croissant"),
+  item("Bakery", "Matcha Croissant", "matcha-croissant-poster"),
   item("Bakery", "Classic Cinnamon Roll"),
   item("Bakery", "Matcha Chunkie Cookies", "matcha-cookies", "Chewy, chunky and loaded with matcha in every bite."),
   item("Bakery", "Carrot Muffin with Cream Cheese", "carrot-muffins", "Homemade, for your sweet cravings."),

@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="column lost">
       <img src="/mascot.webp" width={600} height={400} alt="The Francisco’s coffee cup mascot" />
       <h1>This page isn’t here.</h1>
-      <p><Link href="/menu">Go to the menu</Link></p>
+      <p className="buttons"><Link className="btn solid" href="/menu">Go to the menu</Link><Link className="btn" href="/">Back home</Link></p>
     </div>
   );
 }

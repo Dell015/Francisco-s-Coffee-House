@@ -1,13 +1,20 @@
 "use client";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
+import Posters from "./Posters";
+import { useScrollMotion } from "./useScrollMotion";
 import Photo from "./Photo";
-import { shop, special } from "@/lib/data";
+import { shop } from "@/lib/data";
 
 const manilaTime = () => new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit" }).format(new Date());
 
+// Each word gets its place in the sentence, so they light up in reading order while you scroll.
+const words = (text: string, from: number) =>
+  text.split(" ").map((w, i) => <Fragment key={w}>{i > 0 && " "}<span className="word" style={{ "--i": from + i } as React.CSSProperties}>{w}</span></Fragment>);
+
 export default function HomeMore() {
   const [time, setTime] = useState("");
+  useScrollMotion();
   useEffect(() => {
     const tick = () => setTime(manilaTime());
     tick();
@@ -17,25 +24,17 @@ export default function HomeMore() {
 
   return (
     <>
-      <section className="band special" aria-labelledby="special-title">
-        <Photo name={special.photo} alt={`${special.name} poster`} sizes="(max-width: 860px) 80vw, 380px" />
-        <div>
-          <p className="kicker">Today’s special</p>
-          <h2 id="special-title">{special.name}</h2>
-          <p className="price">₱{special.price}</p>
-          <p><Link className="btn" href="/menu#bakery">See the pastries</Link></p>
-        </div>
-      </section>
+      <Posters />
 
       {/* One sentence, one button: all three cravings lead to the same menu. */}
-      <section className="band craving" aria-label="Menu">
+      <section className="band craving" aria-label="Menu" data-scroll>
         <p>
-          Need a sip <Photo name="iced-matcha" alt="" sizes="120px" /> something sweet <Photo name="purple-croissant" alt="" sizes="120px" /> or are you properly hungry <Photo name="cutlet-bowl" alt="" sizes="120px" />?
+          {words("Need a sip", 0)} <Photo name="iced-matcha" alt="" sizes="120px" /> {words("something sweet", 3)} <Photo name="purple-croissant" alt="" sizes="120px" /> {words("or are you properly hungry", 5)} <Photo name="cutlet-bowl" alt="" sizes="120px" />?
         </p>
         <Link className="btn solid" href="/menu">Open the menu</Link>
       </section>
 
-      <section className="band about" aria-labelledby="about-title">
+      <section className="band about" aria-labelledby="about-title" data-scroll>
         <div>
           <h2 id="about-title">A coffee house that keeps your hours.</h2>
           <p>Francisco’s is in Annafunan East, Tuguegarao City. There’s coffee and matcha, croissants and cakes, rice meals and silog, and beans to take home.</p>
@@ -46,7 +45,7 @@ export default function HomeMore() {
         <figure className="print two"><Photo name="message-board" alt="A cork board covered in handwritten notes" sizes="(max-width: 860px) 45vw, 240px" /></figure>
       </section>
 
-      <section className="band always" aria-labelledby="always-title">
+      <section className="band always" aria-labelledby="always-title" data-scroll>
         <figure className="print"><Photo name="open-24-banner" alt="The banner outside the café reading Open 24 Hrs" sizes="(max-width: 860px) 80vw, 320px" /></figure>
         <div>
           <h2 id="always-title">The light’s on.</h2>

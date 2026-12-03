@@ -414,6 +414,30 @@
    960
   ]
  },
+ "sample-coffee-poster": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "sample-knafeh-poster": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "sample-matcha-poster": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   960
+  ]
+ },
  "tiramisu-poster": {
   "w": 1080,
   "h": 1350,

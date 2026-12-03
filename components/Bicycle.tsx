@@ -4,7 +4,6 @@ import Link from "next/link";
 import Photo from "./Photo";
 import { setLit, useLit } from "./lights";
 import HomeMore from "./HomeMore";
-import OpenSign from "./OpenSign";
 import { secretNote } from "@/lib/data";
 
 const FULL_TURNS = 3 * 360;
@@ -60,7 +59,6 @@ export default function Bicycle() {
           </svg>
         </button>
         </div>
-        <OpenSign />
         <div className="greet">
           <h1>Come in. What’s got your heart racing?</h1>
           <p className="tagline">A Good Taste Of Palpitation</p>
