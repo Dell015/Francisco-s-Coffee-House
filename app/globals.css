@@ -97,7 +97,7 @@ address{font-style:normal;margin-top:14px;font-size:18px}
 .split .time{font:400 clamp(40px,5vw,60px)/1.1 Lora,Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .links{display:flex;flex-wrap:wrap;column-gap:24px}
 .clockphoto{width:100%;max-width:340px;justify-self:center;aspect-ratio:3/4}.clockphoto img{width:100%;height:100%;object-fit:cover}
-.lost{text-align:center}.lost img{margin:0 auto 16px;width:260px;background:#fff}
+.lost{text-align:center}.lost img{margin:0 auto 16px;width:260px}
 .lost a{display:inline-flex;min-height:44px;align-items:center}
 
 @media(max-width:700px){.split{grid-template-columns:minmax(0,1fr);gap:20px;margin:0 auto}.visit>div:first-child{order:2}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -267,13 +267,12 @@ dialog{border-radius:22px}.sheet .big{border-radius:14px}.switch{border-radius:9
 .sticky{margin-inline:-10px;padding-inline:10px;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 @media print{body{background-image:none}}
 
-/* The logo sits straight on the wall: white when dim, brown when lit, like the café's own boards. */
+/* The logo sits straight on the wall: cream when dim, brown when lit. Cut-out files, no blending (it boxes on some phones). */
 .sign,.sign:hover{align-self:center;padding:6px 0;background:none;box-shadow:none;border-radius:0}
-.sign img{width:178px;border-radius:0;filter:grayscale(1) contrast(1.06) invert(1) sepia(.18);mix-blend-mode:screen;transition:scale .35s var(--ease)}
+.sign img{width:178px;border-radius:0;transition:scale .35s var(--ease)}
 .sign:hover img{scale:1.04}
-html.lit .sign img{filter:contrast(1.06);mix-blend-mode:multiply}
-footer::before{content:"";display:block;width:54px;height:36px;margin:0 auto 2px;background:url(/icon.png) center/contain no-repeat;filter:grayscale(1) contrast(1.06) invert(1) sepia(.18);mix-blend-mode:screen;opacity:.65}
-html.lit footer::before{filter:contrast(1.06);mix-blend-mode:multiply}
+footer::before{content:"";display:block;width:54px;height:36px;margin:0 auto 2px;background:url(/icon-dim.webp) center/contain no-repeat;opacity:.65}
+html.lit footer::before{background-image:url(/icon-lit.webp)}
 @media(max-width:860px){.sign,.sign:hover{align-self:center;padding:6px 0}.sign img{width:140px}}
 @media print{footer::before{display:none}}
 .scene{height:clamp(330px,45vh,470px);-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 84%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 84%,#0000)}
@@ -435,7 +434,7 @@ html.lit footer::before{filter:contrast(1.06);mix-blend-mode:multiply}
 .loyal{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,6vw,80px);align-items:start}
 .holder{margin-top:36px;max-width:420px;perspective:900px;touch-action:pan-y}
 .card{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;aspect-ratio:1.6;padding:26px;border-radius:18px;background:linear-gradient(135deg,#6a4327,#3a2414);box-shadow:0 36px 60px -28px #000d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.16,1,.3,1);animation:deal .9s cubic-bezier(.16,1,.3,1) backwards}
-.card img{width:70%;border-radius:0;filter:grayscale(1) contrast(1.06) invert(1) sepia(.18);mix-blend-mode:screen}
+.card img{width:70%;border-radius:0}
 .loyal .card p{margin:0;color:#f6ead3;font:400 20px Lora,Georgia,serif}
 @keyframes deal{from{opacity:0;translate:-40px 20px;rotate:-12deg}}
 .terms section{padding:22px 0;border-bottom:1px solid var(--line);opacity:clamp(.6,var(--p,1) * 1.4,1);translate:0 calc((1 - var(--p,1)) * 24px)}
@@ -473,8 +472,7 @@ html.lit .mapbox .map{filter:none}
 .onmaps{color:var(--soft)}
 
 /* The mascot sits on the wall like the logo does. */
-.lost{text-align:center}.lost>img{display:block;margin-inline:auto;filter:grayscale(1) contrast(1.06) invert(1) sepia(.18);mix-blend-mode:screen;border-radius:0;animation:deal .9s cubic-bezier(.16,1,.3,1) backwards}
-html.lit .lost>img{filter:contrast(1.06);mix-blend-mode:multiply}
+.lost{text-align:center}.lost>img{display:block;margin-inline:auto;border-radius:0;animation:deal .9s cubic-bezier(.16,1,.3,1) backwards}
 .lost .buttons{justify-content:center}
 
 @media(max-width:700px){
@@ -516,7 +514,9 @@ html.lit .lost>img{filter:contrast(1.06);mix-blend-mode:multiply}
 .found{display:flex;align-items:center;gap:14px;max-width:420px;margin-top:28px;padding:18px 20px 16px 12px;position:relative;border-radius:4px;background:#fff7e3;color:#492d19;box-shadow:var(--shadow);rotate:-1.5deg;font:400 17px/1.45 Lora,Georgia,serif;animation:pinned .8s cubic-bezier(.16,1,.3,1) .4s backwards;transform-origin:50% 0}
 .found::before{content:"";position:absolute;top:-11px;left:50%;width:88px;height:22px;margin-left:-44px;background:#f0bd6299;rotate:2deg}
 .notes .found p{margin:0;color:#492d19}.found b{display:block;font:600 14px "DM Sans Variable",sans-serif}
-.found img{flex:none;width:92px;height:auto;mix-blend-mode:multiply;border-radius:0}
+.found img{flex:none;width:92px;height:auto;border-radius:0}
 html.lit .found{color:#492d19}
 @keyframes pinned{from{opacity:0;translate:0 -18px;rotate:5deg}}
 @media(prefers-reduced-motion:reduce){.found{animation:none}.card::after{transition:none}}
+/* One cut-out for each state of the lights. Last, so it beats the earlier image rules. */
+html:not(.lit) img.in-lit,html.lit img.in-dim{display:none}

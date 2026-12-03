@@ -29,7 +29,7 @@ function Page({ title, children }: { title: string; children: React.ReactNode })
   return (
     <article className="sheetpage" aria-label={`${title} menu`}>
       <div className="sheethead">
-        <img src="/logo.webp" width={550} height={235} alt="Francisco’s Coffee House" />
+        <img src="/logo-lit.webp" width={550} height={235} alt="Francisco’s Coffee House" />
         <h2>{title}</h2>
       </div>
       <div className="cols">{children}</div>

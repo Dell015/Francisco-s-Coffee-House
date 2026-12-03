@@ -48,7 +48,7 @@ export default function Cafe() {
           <p>The board by the counter is full of notes people have pinned up. Add yours next time you’re in.</p>
           {lit && (
             <div className="found">
-              <img src="/mascot.webp" width={600} height={400} alt="" />
+              <img src="/mascot-lit.webp" width={600} height={400} alt="" />
               <p><b>You found one.</b> {secretNote}</p>
             </div>
           )}

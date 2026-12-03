@@ -25,7 +25,8 @@ export default function Header() {
   return (
     <header className="top">
       <Link href="/" className="sign" onClick={close}>
-        <img src="/logo.webp" width={550} height={235} alt="Francisco’s Coffee House, home" />
+        <img className="in-dim" src="/logo-dim.webp" width={550} height={235} alt="Francisco’s Coffee House, home" />
+        <img className="in-lit" src="/logo-lit.webp" width={550} height={235} alt="Francisco’s Coffee House, home" />
       </Link>
       <nav className="wide left" aria-label="Main">{left.map(link)}</nav>
       <nav className="wide right" aria-label="More">{right.map(link)}{lights}</nav>

@@ -33,8 +33,8 @@ export default function Rewards() {
         <p>Every transaction earns a stamp. Ask for a card at the counter.</p>
         <div className="holder" onPointerMove={lean} onPointerLeave={rest} onPointerUp={rest} onPointerCancel={rest}>
           <div className="card">
-            <img className="mark" src="/logo.webp" width={550} height={235} alt="" />
-            <img className="mate" src="/mascot.webp" width={600} height={400} alt="" />
+            <img className="mark" src="/logo-dim.webp" width={550} height={235} alt="" />
+            <img className="mate" src="/mascot-dim.webp" width={600} height={400} alt="" />
             <p>Loyalty card<span>A Good Taste Of Palpitation</span></p>
           </div>
         </div>
