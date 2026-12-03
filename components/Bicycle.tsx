@@ -3,14 +3,11 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import Photo from "./Photo";
 import { setLit, useLit } from "./lights";
-import { secretNote, special } from "@/lib/data";
+import HomeMore from "./HomeMore";
+import OpenSign from "./OpenSign";
+import { secretNote } from "@/lib/data";
 
 const FULL_TURNS = 3 * 360;
-const cravings = [
-  ["/menu#drinks", "I need a sip", "Coffee and matcha", "iced-matcha"],
-  ["/menu#bakery", "Something sweet", "Croissants and cakes", "purple-croissant"],
-  ["/menu#rice-bowls", "I’m properly hungry", "Rice meals and silog", "cutlet-bowl"],
-] as const;
 
 export default function Bicycle() {
   const lit = useLit();
@@ -63,28 +60,18 @@ export default function Bicycle() {
           </svg>
         </button>
         </div>
+        <OpenSign />
         <div className="greet">
           <h1>Come in. What’s got your heart racing?</h1>
           <p className="tagline">A Good Taste Of Palpitation</p>
-          <p className="open"><i aria-hidden="true" />Open now, 24 hours in Tuguegarao City</p>
-          <p className="actions"><Link href="/menu">See the whole menu</Link><Link href="/rewards">Loyal customers</Link></p>
+          <p className="buttons"><Link className="btn solid" href="/menu">See the menu</Link><Link className="btn" href="/visit">Find us</Link></p>
         </div>
       </section>
       <div className="secret">
         <p className="hint" aria-live="polite">{lit ? (pedalled ? secretNote : "The whole room is lit.") : "Some things here still move."}</p>
         <div className="meter" aria-hidden="true"><i style={{ transform: `scaleX(${lit ? 1 : power})` }} /></div>
       </div>
-      <div className="counter">
-        <Link className="special" href="/menu#bakery">
-          <Photo name={special.photo} alt={`${special.name} poster`} sizes="240px" eager />
-          <span><small>Today’s special</small><b>{special.name}</b><em>₱{special.price}</em><u>See it with the pastries</u></span>
-        </Link>
-        <ul className="cravings">
-          {cravings.map(([href, title, sub, photo]) => (
-            <li key={href}><Link href={href}><Photo name={photo} alt="" sizes="(max-width: 860px) 33vw, 200px" eager /><b>{title}</b><small>{sub}</small></Link></li>
-          ))}
-        </ul>
-      </div>
+      <HomeMore />
     </div>
   );
 }

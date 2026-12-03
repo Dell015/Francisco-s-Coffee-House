@@ -28,10 +28,10 @@ export default function Clock() {
         <address>{shop.address}</address>
         <p className="time">{now?.time ?? " "}</p>
         <p>{shop.hours}, every day. The clock shows Tuguegarao time.</p>
-        <p className="links">
-          <a href={shop.mapUrl} target="_blank" rel="noreferrer">Get directions</a>
-          <a href={`tel:+63${shop.phone.replace(/\D/g, "").slice(1)}`}>Call {shop.phone}</a>
-          <a href={shop.facebook} target="_blank" rel="noreferrer">Facebook page</a>
+        <p className="buttons">
+          <a className="btn solid" href={shop.mapUrl} target="_blank" rel="noreferrer">Get directions</a>
+          <a className="btn" href={`tel:+63${shop.phone.replace(/\D/g, "").slice(1)}`}>Call {shop.phone}</a>
+          <a className="btn" href={shop.facebook} target="_blank" rel="noreferrer">Facebook page</a>
         </p>
         <p><small>On Google Maps: {shop.mapStreet}, {shop.plusCode}</small></p>
       </div>
