@@ -1,0 +1,545 @@
+{
+ "carrot-muffins": {
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "chocolate-crinkles": {
+  "w": 526,
+  "h": 701,
+  "widths": [
+   480,
+   526
+  ]
+ },
+ "cookies-and-cream": {
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "knafeh-biscoff": {
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "knafeh-pistachio": {
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "matcha-cookies": {
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "purple-croissant": {
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "arabica-bags": {
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "gingoog-bags": {
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "biscoff-matcha-pairing": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "iced-coffee": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "iced-matcha": {
+  "w": 1086,
+  "h": 1448,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "layered-latte": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "menu-bacsilog": {
+  "w": 197,
+  "h": 197,
+  "widths": [
+   197
+  ]
+ },
+ "menu-beef-gyudon": {
+  "w": 168,
+  "h": 168,
+  "widths": [
+   168
+  ]
+ },
+ "menu-beef-salpicao": {
+  "w": 168,
+  "h": 168,
+  "widths": [
+   168
+  ]
+ },
+ "menu-caesar-salad": {
+  "w": 180,
+  "h": 180,
+  "widths": [
+   180
+  ]
+ },
+ "menu-chicken-ala-king": {
+  "w": 149,
+  "h": 149,
+  "widths": [
+   149
+  ]
+ },
+ "menu-chicken-alfredo": {
+  "w": 168,
+  "h": 168,
+  "widths": [
+   168
+  ]
+ },
+ "menu-chicken-poppers": {
+  "w": 197,
+  "h": 197,
+  "widths": [
+   197
+  ]
+ },
+ "menu-chicken-teriyaki": {
+  "w": 168,
+  "h": 168,
+  "widths": [
+   168
+  ]
+ },
+ "menu-chicksilog": {
+  "w": 197,
+  "h": 197,
+  "widths": [
+   197
+  ]
+ },
+ "menu-corned-beef-silog": {
+  "w": 197,
+  "h": 197,
+  "widths": [
+   197
+  ]
+ },
+ "menu-crab-corn-soup": {
+  "w": 197,
+  "h": 197,
+  "widths": [
+   197
+  ]
+ },
+ "menu-embotido-silog": {
+  "w": 197,
+  "h": 197,
+  "widths": [
+   197
+  ]
+ },
+ "menu-fish-and-chips": {
+  "w": 180,
+  "h": 180,
+  "widths": [
+   180
+  ]
+ },
+ "menu-fries": {
+  "w": 180,
+  "h": 180,
+  "widths": [
+   180
+  ]
+ },
+ "menu-hotsilog": {
+  "w": 197,
+  "h": 197,
+  "widths": [
+   197
+  ]
+ },
+ "menu-hungarian-silog": {
+  "w": 197,
+  "h": 197,
+  "widths": [
+   197
+  ]
+ },
+ "menu-katsu-curry": {
+  "w": 168,
+  "h": 168,
+  "widths": [
+   168
+  ]
+ },
+ "menu-mushroom-soup": {
+  "w": 184,
+  "h": 184,
+  "widths": [
+   184
+  ]
+ },
+ "menu-nachos": {
+  "w": 180,
+  "h": 180,
+  "widths": [
+   180
+  ]
+ },
+ "menu-salted-egg-wings": {
+  "w": 157,
+  "h": 157,
+  "widths": [
+   157
+  ]
+ },
+ "menu-spaghetti": {
+  "w": 168,
+  "h": 168,
+  "widths": [
+   168
+  ]
+ },
+ "menu-spam-and-egg": {
+  "w": 168,
+  "h": 168,
+  "widths": [
+   168
+  ]
+ },
+ "menu-tapsilog": {
+  "w": 197,
+  "h": 197,
+  "widths": [
+   197
+  ]
+ },
+ "menu-the-club": {
+  "w": 180,
+  "h": 180,
+  "widths": [
+   180
+  ]
+ },
+ "menu-truffle-pasta": {
+  "w": 168,
+  "h": 168,
+  "widths": [
+   168
+  ]
+ },
+ "bicycle-detail": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bicycle-lounge": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bicycle-wall": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "counter-seating": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "espresso-counter": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "floating-shelves": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "lantern-and-beans": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "message-board": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "neon-clock-close": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "neon-clock-day": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "neon-clock-evening": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "shelves-with-vases": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "tagline-and-table": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "chicken-pasta": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "cream-pasta": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "matcha-croissant-poster": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "tiramisu-poster": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "cutlet-bowl": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "egg-bowl": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "garlic-bowl": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "glazed-bowl": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "sesame-bowl": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "burger": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "club-sandwich": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "croissant-sandwich": {
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "wings": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "baristas-at-counter": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "halloween-balcony": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "halloween-bicycle": {
+  "w": 934,
+  "h": 1600,
+  "widths": [
+   480,
+   934
+  ]
+ },
+ "halloween-door": {
+  "w": 934,
+  "h": 1600,
+  "widths": [
+   480,
+   934
+  ]
+ },
+ "halloween-group": {
+  "w": 900,
+  "h": 1600,
+  "widths": [
+   480,
+   900
+  ]
+ },
+ "halloween-logo-wall": {
+  "w": 1200,
+  "h": 1600,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "halloween-sofa": {
+  "w": 945,
+  "h": 1600,
+  "widths": [
+   480,
+   945
+  ]
+ }
+}

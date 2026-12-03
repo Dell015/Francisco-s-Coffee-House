@@ -1,0 +1,1 @@
+Open index.html for the mobile website. assets/photos contains all 46 matched cafe photographs and posters. assets/brand contains seven logo types and two alternative versions. docs contains the guide and photo inventory. assets/motion contains the forward bicycle animation. HANDOFF.md is the earlier project brief. Verify menu, phone and location before publishing.

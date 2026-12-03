@@ -1,0 +1,11 @@
+import Link from "next/link";
+
+export default function NotFound() {
+  return (
+    <div className="column lost">
+      <img src="/mascot.webp" width={600} height={400} alt="The Francisco’s coffee cup mascot" />
+      <h1>This page isn’t here.</h1>
+      <p><Link href="/menu">Go to the menu</Link></p>
+    </div>
+  );
+}
