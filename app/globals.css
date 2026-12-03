@@ -187,3 +187,116 @@ html.switching body{transition:none}
 @media print{.page{display:block;animation:none}.paper{display:block}}
 html.lit :focus-visible{outline-color:var(--ink)}
 .sheetnote{margin:0 0 8px;font-size:12px;text-align:center}
+
+/* The room: light falls from above like the café's spotlights, with a little wall grain. */
+:root{--panel:#2e2e2c;--edge:#ffffff14;--shadow:0 24px 60px -20px #000c;--glow:#f0bd6224}
+html.lit{--panel:#fbfbf9;--edge:#0000000f;--shadow:0 22px 50px -24px #0005;--glow:#f0bd6233}
+body{background-image:radial-gradient(60% 46% at 72% 0,var(--glow),transparent 70%),radial-gradient(38% 34% at 8% 12%,var(--glow),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");background-repeat:no-repeat,no-repeat,repeat}
+h1{font-size:clamp(32px,4.2vw,56px);letter-spacing:-.025em}
+
+/* Home: you walk up to the bicycle wall, then to the counter with today's special. */
+.home{flex:1;min-width:0;margin:-28px calc(-1 * clamp(16px,4vw,48px)) 0;--side:max(clamp(16px,4vw,48px),(100% - 1180px) / 2)}
+.scene{position:relative;height:clamp(350px,50vh,500px);overflow:hidden}
+.scene .room{position:absolute;right:0;top:50%;width:66%;min-width:620px;aspect-ratio:4/3;translate:0 -55%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 36%),linear-gradient(#0000,#000 16%,#000 80%,#0000);mask-image:linear-gradient(90deg,transparent,#000 36%),linear-gradient(#0000,#000 16%,#000 80%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.scene .room>img{border-radius:0}
+.greet{position:absolute;left:var(--side);top:50%;translate:0 -50%;width:min(470px,44%);pointer-events:none}
+.greet a{pointer-events:auto}
+.home h1{font-size:clamp(32px,3.9vw,54px)}
+.home .tagline{display:inline-block;margin:14px 0 0;font:400 20px Lora,Georgia,serif;animation:beat 1.2s ease-in-out .6s 2}
+.home .open{margin:6px 0 0;color:var(--soft)}
+.home .actions{display:flex;flex-wrap:wrap;column-gap:28px;margin-top:4px}
+.home .actions a{display:inline-flex;align-items:center;min-height:44px}
+.secret{position:absolute;right:var(--side);bottom:10px;display:flex;flex-direction:column;align-items:flex-end;font-size:13px;text-shadow:0 1px 8px var(--bg)}.secret p{margin:0}.secret .meter{margin-top:6px}
+
+.counter{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,44px);padding:16px var(--side) 12px;align-items:stretch}
+.home .special{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:center;text-decoration:none;color:var(--ink);background:radial-gradient(70% 120% at 18% 30%,#f0bd6233,transparent 75%)}
+.home .special img{height:clamp(240px,32vh,300px);width:auto;border-radius:3px;box-shadow:0 30px 60px -18px #000d,0 0 50px -8px #f0bd6277;rotate:-2.5deg;transition:rotate .4s var(--ease),scale .4s var(--ease)}
+.home .special:hover img{rotate:0deg;scale:1.03}
+.special span{display:flex;flex-direction:column;align-items:flex-start}
+.home .special small{font:400 17px Lora,Georgia,serif;color:var(--lamp)}html.lit .home .special small{color:#7a5417}
+.home .special b{font:400 clamp(28px,3.2vw,46px)/1.08 Lora,Georgia,serif;margin-top:4px}
+.special em{font:400 26px Lora,Georgia,serif;margin-top:10px}.special u{margin-top:14px;font-size:14px;text-underline-offset:5px}
+
+.home .cravings{display:flex;gap:10px;margin:0;border:0;align-items:flex-end}
+.home .cravings li{flex:1;min-width:0;transition:flex-grow .5s var(--ease)}
+.home .cravings li:hover,.home .cravings li:focus-within{flex-grow:1.45}
+.home .cravings a{display:block;padding:0;border:0;min-height:44px;color:var(--ink);text-decoration:none}
+.home .cravings a:hover,.home .cravings a:focus-visible{padding:0}
+.home .cravings img{width:100%;height:clamp(170px,24vh,230px);object-fit:cover;border-radius:3px;box-shadow:var(--shadow)}
+.home .cravings b{display:block;margin-top:10px;font:400 clamp(15px,1.4vw,20px)/1.2 Lora,Georgia,serif;min-height:2.4em}
+.home .cravings small{display:block;margin:0;line-height:1.35}
+
+@media(max-width:860px){
+  .scene{height:auto;overflow:visible}
+  .scene .room{position:relative;top:0;width:100%;min-width:0;translate:none;-webkit-mask-image:linear-gradient(#000 70%,#0000);mask-image:linear-gradient(#000 70%,#0000)}
+  .greet{position:relative;left:0;top:0;translate:none;width:auto;margin-top:-12px;padding:0 16px}
+  .secret{position:static;align-items:center;margin-top:8px}
+  .counter{grid-template-columns:minmax(0,1fr);gap:28px;padding:22px 16px 12px}
+  .home .special img{height:210px}
+  .home .cravings img{height:170px}.home .cravings small{display:none}
+}
+
+/* Café: photos hang at different heights; notes are pinned like the board in the shop. */
+.gallery{gap:20px;align-items:start}
+.gallery figure{animation:arrive .55s var(--ease) backwards}.gallery figure:nth-child(3n+2){margin-top:28px;animation-delay:.08s}.gallery figure:nth-child(3n){animation-delay:.16s}
+.gallery img{border-radius:3px;box-shadow:var(--shadow)}
+.board ul{display:flex;flex-wrap:wrap;gap:22px;margin-top:18px}
+.board li{position:relative;width:230px;padding:26px 18px 16px;border:0;border-radius:3px;background:#f6e7a9;color:#33280f;box-shadow:var(--shadow);rotate:-2deg;font:400 17px/1.45 Lora,Georgia,serif}
+.board li:nth-child(2){background:#f4cdd0;rotate:1.5deg}.board li:nth-child(3){background:#fefefe;rotate:-.5deg}
+.board li::before{content:"";position:absolute;top:9px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#9b3d2c;box-shadow:0 3px 5px #0006}
+.board li small{display:block;margin-top:8px;color:#5d4f2c;font-family:"DM Sans Variable",sans-serif}
+
+/* Rewards: a card you could pick up. No stamp total until the café confirms one. */
+.rewards{max-width:1060px;grid-template-columns:5fr 6fr;align-items:start}
+.loyalty{margin-top:28px;max-width:400px;aspect-ratio:1.6;display:flex;flex-direction:column;justify-content:space-between;padding:22px;border-radius:20px;background:#fefefe;color:#492d19;box-shadow:var(--shadow);rotate:-3deg;transition:rotate .45s var(--ease)}
+.loyalty:hover{rotate:0deg}.loyalty>img{width:200px;border-radius:0}
+.loyalty p{display:flex;align-items:center;gap:14px;font:400 19px Lora,Georgia,serif;color:#492d19}
+.split .loyalty p{color:#492d19}
+.stamp{display:grid;place-items:center;flex:none;width:68px;height:68px;border:2px dashed #492d1977;border-radius:50%}
+.stamp img{width:62px;max-width:none;border-radius:50%;rotate:-14deg;animation:press .5s var(--ease) .5s backwards}
+@keyframes press{from{opacity:0;scale:1.8}}
+.rewards .rules{margin-top:14px;padding:6px 22px;border:1px solid var(--edge);border-radius:18px;background:var(--panel);box-shadow:var(--shadow)}
+.rewards .rules li:last-child{border:0}
+
+/* Visit: photo, details and map in one view. */
+.visit{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:28px 40px;align-items:center}
+.visitpage{max-width:1060px}
+.visit .clockphoto{max-width:none;aspect-ratio:4/5}.clockphoto img{border-radius:3px;box-shadow:var(--shadow)}
+.where{padding:28px;border:1px solid var(--edge);border-radius:22px;background:var(--panel);box-shadow:var(--shadow)}
+.where .time{font:400 clamp(44px,5vw,64px)/1.1 Lora,Georgia,serif;font-variant-numeric:tabular-nums}
+.map{margin-top:28px;border-radius:22px;box-shadow:var(--shadow);height:300px}
+
+/* Menu and shared controls */
+.list{border-collapse:separate;border-spacing:0;padding:6px 18px;border:1px solid var(--edge);border-radius:18px;background:var(--panel);box-shadow:0 16px 40px -28px #000b}
+.list tbody tr:last-child td{border-bottom:0}.group{padding-top:34px}
+.chips a,.chips button,.cardtools button,input,.views{border-radius:999px}.views::before{border-radius:999px}
+.sticky{background:var(--bg)}
+dialog{border-radius:22px}.sheet .big{border-radius:14px}.switch{border-radius:999px}
+@media(max-width:700px){
+  .rewards,.visit{grid-template-columns:minmax(0,1fr)}
+  .where{order:-1;padding:20px}.visit .clockphoto{max-width:300px;margin-inline:auto}
+  .list{padding:4px 12px}
+}
+.home .cravings small{color:var(--soft)}.stage{width:100%;max-width:560px;justify-self:center}
+.sticky{margin-inline:-10px;padding-inline:10px;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@media print{body{background-image:none}}
+
+/* The logo sits straight on the wall: white when dim, brown when lit, like the café's own boards. */
+.sign,.sign:hover{align-self:center;padding:6px 0;background:none;box-shadow:none;border-radius:0}
+.sign img{width:178px;border-radius:0;filter:grayscale(1) contrast(1.06) invert(1) sepia(.18);mix-blend-mode:screen;transition:scale .35s var(--ease)}
+.sign:hover img{scale:1.04}
+html.lit .sign img{filter:contrast(1.06);mix-blend-mode:multiply}
+footer::before{content:"";display:block;width:54px;height:36px;margin:0 auto 2px;background:url(/icon.png) center/contain no-repeat;filter:grayscale(1) contrast(1.06) invert(1) sepia(.18);mix-blend-mode:screen;opacity:.65}
+html.lit footer::before{filter:contrast(1.06);mix-blend-mode:multiply}
+@media(max-width:860px){.sign,.sign:hover{align-self:center;padding:6px 0}.sign img{width:140px}}
+@media print{footer::before{display:none}}
+.scene{height:clamp(330px,45vh,470px);-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 84%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 84%,#0000)}
+.home .special{margin:0;padding:0;border:0}
+.home .special img{height:clamp(220px,29vh,290px)}
+.home .cravings img{height:clamp(160px,22vh,220px)}
+.home .cravings b{min-height:0;margin-top:8px}
+@media(max-width:860px){.scene{height:auto;-webkit-mask-image:none;mask-image:none}.home .special img{height:210px}.home .cravings img{height:170px}.home .cravings b{min-height:2.4em}}
+.secret{position:relative;z-index:1;right:0;bottom:0;width:max-content;max-width:calc(100% - 32px);margin:-30px var(--side) 0 auto}
+.home .special{background:none}
+.counter{padding-top:6px}
+@media(max-width:860px){.secret{position:relative;margin:8px auto 0}}

@@ -19,11 +19,11 @@ export default function Clock() {
 
   return (
     <div className="column visitpage">
-    <div className="split visit">
+    <div className="visit">
       <div className="clockphoto">
         {now && <Photo name={now.day ? "neon-clock-day" : "neon-clock-evening"} eager alt="Wall clock above a neon sign reading This must be the place" />}
       </div>
-      <div>
+      <div className="where">
         <h1>Find the café</h1>
         <address>{shop.address}</address>
         <p className="time">{now?.time ?? " "}</p>

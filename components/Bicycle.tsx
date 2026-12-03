@@ -6,6 +6,11 @@ import { setLit, useLit } from "./lights";
 import { secretNote, special } from "@/lib/data";
 
 const FULL_TURNS = 3 * 360;
+const cravings = [
+  ["/menu#drinks", "I need a sip", "Coffee and matcha", "iced-matcha"],
+  ["/menu#bakery", "Something sweet", "Croissants and cakes", "purple-croissant"],
+  ["/menu#rice-bowls", "I’m properly hungry", "Rice meals and silog", "cutlet-bowl"],
+] as const;
 
 export default function Bicycle() {
   const lit = useLit();
@@ -35,22 +40,11 @@ export default function Bicycle() {
   };
 
   return (
-    <div className="split">
-      <div>
-        <p className="open"><i aria-hidden="true" />Open now, 24 hours in Tuguegarao City</p>
-        <h1>Come in. What’s got your heart racing?</h1>
-        <ul className="cravings">
-          <li><Link href="/menu#drinks"><b>I need a sip</b><span>Coffee and matcha</span></Link></li>
-          <li><Link href="/menu#bakery"><b>Something sweet</b><span>Croissants, cakes, cookies</span></Link></li>
-          <li><Link href="/menu#rice-bowls"><b>I’m properly hungry</b><span>Rice bowls, pasta, sandwiches</span></Link></li>
-        </ul>
-        <p className="tagline">A Good Taste Of Palpitation</p>
-        <p className="actions"><Link className="primary" href="/menu">See the menu</Link><Link href="/rewards">Loyal customers</Link></p>
-      </div>
-      <div>
-      <div className="room" style={{ "--power": power } as React.CSSProperties}>
-        <Photo className="base" name="bicycle-wall" eager sizes="(max-width: 700px) 100vw, 560px" alt="A black basket bicycle mounted on the café’s stone wall under three spotlights" />
-        <Photo className="beam" name="bicycle-wall" eager sizes="(max-width: 700px) 100vw, 560px" alt="" />
+    <div className="home">
+      <section className="scene">
+        <div className="room" style={{ "--power": power } as React.CSSProperties}>
+          <Photo className="base" name="bicycle-wall" eager sizes="(max-width: 860px) 100vw, 66vw" alt="A black basket bicycle mounted on the café’s stone wall under three spotlights" />
+          <Photo className="beam" name="bicycle-wall" eager sizes="(max-width: 860px) 100vw, 66vw" alt="" />
         <button className="wheel" aria-label="Spin the back wheel to turn on the lights"
           onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); last.current = angleOf(e); travelled.current = 0; }}
           onPointerMove={(e) => {
@@ -68,13 +62,28 @@ export default function Bicycle() {
             <path d="M50 3A47 47 0 0 1 91 27M50 97A47 47 0 0 1 9 73M50 50L82 18M50 50L18 82" />
           </svg>
         </button>
-      </div>
+        </div>
+        <div className="greet">
+          <h1>Come in. What’s got your heart racing?</h1>
+          <p className="tagline">A Good Taste Of Palpitation</p>
+          <p className="open"><i aria-hidden="true" />Open now, 24 hours in Tuguegarao City</p>
+          <p className="actions"><Link href="/menu">See the whole menu</Link><Link href="/rewards">Loyal customers</Link></p>
+        </div>
+      </section>
+      <div className="secret">
         <p className="hint" aria-live="polite">{lit ? (pedalled ? secretNote : "The whole room is lit.") : "Some things here still move."}</p>
         <div className="meter" aria-hidden="true"><i style={{ transform: `scaleX(${lit ? 1 : power})` }} /></div>
+      </div>
+      <div className="counter">
         <Link className="special" href="/menu#bakery">
-          <Photo name={special.photo} alt="" sizes="80px" />
-          <span><small>Today’s special</small><b>{special.name}</b>₱{special.price}</span>
+          <Photo name={special.photo} alt={`${special.name} poster`} sizes="240px" eager />
+          <span><small>Today’s special</small><b>{special.name}</b><em>₱{special.price}</em><u>See it with the pastries</u></span>
         </Link>
+        <ul className="cravings">
+          {cravings.map(([href, title, sub, photo]) => (
+            <li key={href}><Link href={href}><Photo name={photo} alt="" sizes="(max-width: 860px) 33vw, 200px" eager /><b>{title}</b><small>{sub}</small></Link></li>
+          ))}
+        </ul>
       </div>
     </div>
   );

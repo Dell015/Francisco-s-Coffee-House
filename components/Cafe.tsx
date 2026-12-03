@@ -19,7 +19,7 @@ export default function Cafe() {
       <div className="chips" role="group" aria-label="Photo sets">
         {(Object.keys(tabs) as (keyof typeof tabs)[]).map((t) => <button key={t} aria-pressed={t === tab} onClick={() => setTab(t)}>{t}</button>)}
       </div>
-      <div className="gallery">
+      <div className="gallery" key={tab}>
         {tabs[tab].map(([name, caption, alt]) => (
           <figure key={name}><Photo name={name} alt={alt} sizes="(max-width: 700px) 45vw, 220px" /><figcaption>{caption}</figcaption></figure>
         ))}
