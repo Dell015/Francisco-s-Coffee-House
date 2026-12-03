@@ -8,6 +8,15 @@ const manila = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-US
 
 export default function Clock() {
   const [now, setNow] = useState<{ time: string; day: boolean } | null>(null);
+  const [live, setLive] = useState(false);
+  const [copied, setCopied] = useState(false);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(`${shop.name}, ${shop.address}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {} // no clipboard access: the address is on screen to select
+  }
   useScrollMotion();
   useEffect(() => {
     const tick = () => {
@@ -41,11 +50,22 @@ export default function Clock() {
           {now && <Photo name={now.day ? "neon-clock-day" : "neon-clock-evening"} eager alt="Wall clock above a neon sign reading This must be the place" />}
         </div>
       </div>
-      <div className="mapbox" data-scroll>
-        {/* Shows behind the map while it loads, or if it is blocked. */}
-        <p>The map is loading. You can also use Get directions.</p>
-        <iframe className="map" title="Map showing Francisco’s Coffee House" src={shop.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-      </div>
+      <section className="place" aria-label="Map" data-scroll>
+        <div className="mapbox" data-live={live || undefined}>
+          {/* Shows behind the map while it loads, or if it is blocked. */}
+          <p>The map is loading. You can also use Get directions.</p>
+          <iframe className="map" title="Map showing Francisco’s Coffee House" src={shop.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          {/* Touch screens only: the map stays still until asked, so swiping scrolls the page. */}
+          <button type="button" className="unlock" aria-pressed={live} onClick={() => setLive(!live)}>{live ? "Done" : "Move the map"}</button>
+        </div>
+        <div className="pinned">
+          <p><b>{shop.name}</b>{shop.address}</p>
+          <p className="buttons">
+            <a className="btn solid" href={shop.mapUrl} target="_blank" rel="noreferrer">Get directions</a>
+            <button type="button" className="copy" onClick={copy}>{copied ? "Address copied" : "Copy address"}</button>
+          </p>
+        </div>
+      </section>
       <p className="onmaps"><small>On Google Maps: {shop.mapStreet}, {shop.plusCode}</small></p>
     </div>
   );
