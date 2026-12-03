@@ -53,12 +53,10 @@ footer{text-align:center;font-size:12px;color:var(--soft);padding:8px}
 .wheel:active svg,.wheel:focus-visible svg{opacity:.9}
 .meter{height:2px;width:150px;background:var(--line);margin-top:10px}.meter i{display:block;height:2px;background:var(--lamp);transform-origin:left}
 
-/* Ride-in: their bicycle and logo drawn in cream on the dim wall (brown when lit), with no box around them. */
+/* Ride-in: their bicycle and logo, cut out of their backgrounds; cream on the dim wall, brown when lit. */
 .intro{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;background:radial-gradient(52% 40% at 50% 38%,#f0bd6224,#f0bd6200) var(--bg)}
-.intro .ride{width:min(88vw,520px);height:auto;border-radius:0;filter:grayscale(1) invert(1) contrast(1.2) sepia(.32);mix-blend-mode:screen;animation:ride 1.7s cubic-bezier(.16,.8,.24,1) both}
-.intro .name{margin-top:calc(min(88vw,520px) * -.09);width:min(56vw,250px);border-radius:0;filter:grayscale(1) contrast(1.1) invert(1) sepia(.2);mix-blend-mode:screen;animation:name .8s .7s cubic-bezier(.2,.7,.2,1) both}
-html.lit .intro .ride{filter:brightness(1.05);mix-blend-mode:multiply}
-html.lit .intro .name{filter:contrast(1.1);mix-blend-mode:multiply}
+.intro .ride{width:min(88vw,520px);height:auto;border-radius:0;animation:ride 1.7s cubic-bezier(.16,.8,.24,1) both}
+.intro .name{margin-top:calc(min(88vw,520px) * -.09);width:min(56vw,250px);height:auto;border-radius:0;animation:name .8s .7s cubic-bezier(.2,.7,.2,1) both}
 .intro i{width:min(40vw,160px);height:2px;margin-top:22px;background:var(--lamp);transform-origin:left;animation:fill 2.5s linear both}
 .intro button{position:absolute;right:16px;bottom:16px;min-height:44px;min-width:72px;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:5px}
 .intro[data-leaving]{pointer-events:none;animation:leave .5s cubic-bezier(.6,0,.3,1) forwards}
