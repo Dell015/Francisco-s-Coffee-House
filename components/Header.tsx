@@ -17,7 +17,7 @@ export default function Header() {
   );
   // A wall switch: the knob moves, the label stays put.
   const lights = (
-    <button className="lamp" role="switch" aria-checked={lit} onClick={() => setLit(!lit)}>
+    <button className="lamp" role="switch" aria-checked={lit} onClick={(e) => { const b = e.currentTarget.getBoundingClientRect(); setLit(!lit, { x: b.left + b.width / 2, y: b.top + b.height / 2 }); }}>
       <i aria-hidden="true" />Lights
     </button>
   );

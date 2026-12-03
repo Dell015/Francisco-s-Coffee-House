@@ -1,0 +1,3 @@
+# Old drafts and docs are not part of the site, so GitHub leaves them out of its language bar.
+reference/** linguist-vendored
+docs/** linguist-documentation

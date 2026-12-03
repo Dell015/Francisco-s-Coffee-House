@@ -1,6 +1,7 @@
 import Photo from "./Photo";
 import { shop } from "@/lib/data";
-import { drinks, foods, type Group } from "@/lib/menu";
+import type { MenuData } from "@/lib/api";
+import type { Group } from "@/lib/menu";
 
 // Two A4 pages. The same markup is what you see on screen and what the printer gets.
 function Block({ g, pictures }: { g: Group; pictures?: boolean }) {
@@ -32,12 +33,13 @@ function Page({ title, children }: { title: string; children: React.ReactNode })
         <h2>{title}</h2>
       </div>
       <div className="cols">{children}</div>
+      <p className="sheetnote">Ask at the counter about pastries and coffee beans.</p>
       <div className="sheetfoot"><span>A Good Taste Of Palpitation</span><span>{shop.hours}</span><span>{shop.phone}</span></div>
     </article>
   );
 }
 
-export default function MenuSheets() {
+export default function MenuSheets({ data: { drinks, foods } }: { data: MenuData }) {
   const d = (id: string) => <Block g={drinks.find((g) => g.id === id)!} />;
   const f = (id: string) => <Block g={foods.find((g) => g.id === id)!} pictures />;
   return (

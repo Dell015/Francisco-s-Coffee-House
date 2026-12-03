@@ -150,3 +150,10 @@ Before you hand over:
 - [ ] A one-paragraph explanation of **how the design differs from Black Bear**, checked against section 3
 
 QA will reject anything that reuses a section 3 pattern, invents facts, or makes an important decision without asking.
+
+## Later changes by the owner (4 Dec 2026, these replace anything above that conflicts)
+
+- Charcoal and light grey replace the oat and brown backgrounds.
+- Home opens with the craving links, the bicycle wheel (lights easter egg) and the special of the day.
+- Separate pages: Menu, Our cafe, Rewards, Visit. The logo hangs as a sign in the header.
+- This is a prototype that shows how the site should look.

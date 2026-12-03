@@ -37,7 +37,7 @@ export default function Bicycle() {
   return (
     <div className="split">
       <div>
-        <p className="open"><i aria-hidden="true" />Open now, 24 hours</p>
+        <p className="open"><i aria-hidden="true" />Open now, 24 hours in Tuguegarao City</p>
         <h1>Come in. What’s got your heart racing?</h1>
         <ul className="cravings">
           <li><Link href="/menu#drinks"><b>I need a sip</b><span>Coffee and matcha</span></Link></li>

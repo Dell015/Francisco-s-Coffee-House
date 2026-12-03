@@ -34,13 +34,13 @@ export const menu: Item[] = [
   item("Bakery", "Matcha Chunkie Cookies", "matcha-cookies", "Chewy, chunky and loaded with matcha in every bite."),
   item("Bakery", "Carrot Muffin with Cream Cheese", "carrot-muffins", "Homemade, for your sweet cravings."),
   item("Bakery", "Chocolate crinkles", "chocolate-crinkles"),
-  item("Coffee beans", "Arabica Medium", "arabica-bags", "Quality coffee beans, available now."),
-  item("Coffee beans", "Arabica Dark", "arabica-bags", "Quality coffee beans, available now."),
-  item("Coffee beans", "Gingoog beans", "gingoog-bags", "Quality coffee beans, available now."),
+  item("Coffee beans", "Arabica Medium", "arabica-bags", "Quality coffee beans."),
+  item("Coffee beans", "Arabica Dark", "arabica-bags", "Quality coffee beans."),
+  item("Coffee beans", "Gingoog beans", "gingoog-bags", "Quality coffee beans."),
 ];
 
 export const sampleNotes = ["Knafeh croissants are back at 3 PM.", "Try the Biscoff Matcha with a cinnamon roll."];
-export const secretNote = "You pedalled the lights on. This note was hiding in the dark.";
+export const secretNote = "The lights are on. This note was hiding in the dark.";
 
 // From the café's posted guidelines. Number of stamps and rewards are not published yet.
 export const loyaltyRules = [

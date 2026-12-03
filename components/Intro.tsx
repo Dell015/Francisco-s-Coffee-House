@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-// One ride-in per browser session. Skippable, and it never lasts past six seconds.
+// One ride-in per browser session. Skippable, and it never lasts past three seconds. A tap anywhere closes it.
 export default function Intro() {
   const [mode, setMode] = useState<"off" | "video" | "still">("off");
   const close = () => setMode("off");
@@ -16,19 +16,20 @@ export default function Intro() {
 
   useEffect(() => {
     if (mode === "off") return;
-    const timer = setTimeout(close, mode === "still" ? 1500 : 6000);
-    const key = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const timer = setTimeout(close, mode === "still" ? 1500 : 3000);
+    // Skip is the only control while the clip covers the page, so Tab stays on it.
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); if (e.key === "Tab") e.preventDefault(); };
     addEventListener("keydown", key);
     return () => { clearTimeout(timer); removeEventListener("keydown", key); };
   }, [mode]);
 
   if (mode === "off") return null;
   return (
-    <div className="intro">
+    <div className="intro" onClick={close}>
       {mode === "video"
         ? <video src="/bicycle.mp4" autoPlay muted playsInline onEnded={close} onError={() => setMode("still")} />
         : <img src="/bicycle.png" alt="" />}
-      <button onClick={close}>Skip</button>
+      <button autoFocus onClick={close}>Skip</button>
     </div>
   );
 }

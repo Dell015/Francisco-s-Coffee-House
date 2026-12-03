@@ -5,9 +5,9 @@ import { useLit } from "./lights";
 import { sampleNotes, secretNote } from "@/lib/data";
 
 const tabs = {
-  "The room": [["tagline-and-table", "A Good Taste Of Palpitation"], ["bicycle-lounge", "Under the bicycle"], ["espresso-counter", "The espresso counter"]],
-  "Behind the counter": [["baristas-at-counter", "At the counter"], ["message-board", "The board"], ["shelves-with-vases", "The shelves"]],
-  Halloween: [["halloween-group", "The crew"], ["halloween-sofa", "On the sofa"], ["halloween-bicycle", "By the bicycle"], ["halloween-door", "At the door"], ["halloween-balcony", "On the balcony"], ["halloween-logo-wall", "The logo wall"]],
+  "The room": [["tagline-and-table", "A Good Taste Of Palpitation", "A small round table and chairs under the lit words A Good Taste Of Palpitation"], ["bicycle-lounge", "Under the bicycle", "Sofas and a long wooden table below a bicycle mounted on a stone wall"], ["espresso-counter", "The espresso counter", "Espresso machine, grinder and pastry case under two caged hanging lamps"]],
+  "Behind the counter": [["baristas-at-counter", "At the counter", "Two smiling baristas in aprons serving two takeaway cups at the counter"], ["message-board", "The board", "A cork board covered in handwritten notes pinned by customers"], ["shelves-with-vases", "The shelves", "Black wall shelves with plants, jugs and jars of coffee beans"]],
+  Halloween: [["halloween-group", "The crew", "Crew in aprons posing with carved paper bags over their heads"], ["halloween-sofa", "On the sofa", "Two crew members in paper bag masks posing by the sofa under the tagline"], ["halloween-bicycle", "By the bicycle", "Two crew members in paper bag masks below the wall bicycle"], ["halloween-door", "At the door", "A crew member in a paper bag mask peeking around the front door"], ["halloween-balcony", "On the balcony", "Black and white view of masked crew on the balcony beside an Open 24 Hrs banner"], ["halloween-logo-wall", "The logo wall", "Black and white photo of masked crew in front of the Francisco’s Coffee House sign"]],
 };
 
 export default function Cafe() {
@@ -20,8 +20,8 @@ export default function Cafe() {
         {(Object.keys(tabs) as (keyof typeof tabs)[]).map((t) => <button key={t} aria-pressed={t === tab} onClick={() => setTab(t)}>{t}</button>)}
       </div>
       <div className="gallery">
-        {tabs[tab].map(([name, caption]) => (
-          <figure key={name}><Photo name={name} alt={caption} sizes="(max-width: 700px) 45vw, 220px" /><figcaption>{caption}</figcaption></figure>
+        {tabs[tab].map(([name, caption, alt]) => (
+          <figure key={name}><Photo name={name} alt={alt} sizes="(max-width: 700px) 45vw, 220px" /><figcaption>{caption}</figcaption></figure>
         ))}
       </div>
       <section className="board">
